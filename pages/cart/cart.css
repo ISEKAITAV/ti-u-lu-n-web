@@ -1,0 +1,761 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: #395542; /* xanh rêu đậm */
+  padding: 10px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* Logo */
+.nav-logo a {
+color: #fff;
+font-family: 'Inspiration', cursive;
+font-size: 52px;
+font-weight: 200; 
+text-decoration: none;
+letter-spacing: 1px;
+}
+
+/* Menu */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  padding: 0;
+  margin-right: -70px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase; /* Viết hoa toàn bộ */
+  transition: color 0.3s;
+
+}
+
+.nav-menu a:hover {
+  color: #e3c78d; /* vàng nhạt khi hover */
+}
+
+/* Icons bên phải */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-left: -155px;
+}
+
+.nav-icons a {
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+  left: 305px;
+}
+
+.nav-icons a:hover {
+  color: #e3c78d;
+}
+
+/* Giỏ hàng */
+.nav-cart {
+  position: relative;
+}
+
+.nav-login {
+ margin-left: 285px;
+ margin-right: 50px;
+}
+
+.nav-login:hover {
+  color: #e3c78d;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .nav-menu {
+    gap: 20px;
+  }
+  .nav-icons {
+    gap: 15px;
+  }
+}
+
+/* CART SECTION */
+.cart-container {
+    text-align: center;
+    margin: 80px auto;
+    max-width: 700px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 60px 20px;
+}
+
+.cart-icon {
+    font-size: 100px;
+    color: #2f3e34;
+    margin-bottom: 20px;
+}
+
+.cart-text {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background-color: #2f3e34;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #445c4b;
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: #395542;
+  color: #fff;
+  padding: 40px 100px;
+  font-family: 'Crimson Text', serif;
+  display: flex; /* Use flexbox for easier alignment */
+  flex-direction: column; /* Stack children vertically */
+  justify-content: space-between; /* Push content to top/bottom if height allows */
+  min-height: 200px;
+
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+}
+.footer-below {
+  text-align: center; /* Center the text */
+  padding-top: 20px; /* Add some padding above it for spacing */
+  margin-top: 130px; /* Add margin-top to separate it from the content above */
+  font-size: 15px;
+
+}
+/* Responsive adjustments for footer */
+@media (max-width: 768px) {
+  .footer-container {
+      flex-direction: column;
+      text-align: center;
+      gap: 30px;
+  }
+
+  .footer-right {
+      text-align: center;
+  }
+
+  .footer-below {
+      padding-top: 15px; /* Adjust padding for smaller screens */
+      margin-top: 15px; /* Adjust margin for smaller screens */
+  }
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: 'Inspiration', cursive;
+  font-size: 52px;
+  color: #fff;
+  font-weight: 200;
+  text-decoration: none;
+  letter-spacing: 1px;
+
+}
+  
+  .social-links {
+      display: flex;
+      gap: 15px;
+  }
+  
+  .social-links a {
+   width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d5016;
+      transition: all 0.3s ease;
+      margin-top: -40px;
+  }
+  
+  .social-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+  }
+  
+  .footer-right {
+    text-align: right;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  
+  .footer-right b {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      text-align: center;
+      gap: 30px;
+    }
+  
+    .footer-right {
+      text-align: center;
+    }
+  }
+/* --- User Icon Dropdown Menu (Đã sửa) --- */
+.nav-user {
+  position: relative;
+}
+
+.user-menu {
+  position: absolute;
+  top: 55px;
+  /* Vị trí ngay dưới icon */
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+  min-width: 150px;
+  /* Đặt độ rộng tối thiểu */
+  z-index: 1010;
+
+  /* cart.js điều khiển hiển thị bằng 'display: none/block' */
+  display: none;
+
+  /* Thêm hiệu ứng mờ (giống trang home) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+/* Khi cart.js làm nó hiện (display: block), CSS sẽ kích hoạt hiệu ứng */
+.user-menu[style*="display: block"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-menu ul {
+  list-style: none;
+  /* Bỏ dấu chấm đầu dòng */
+  padding: 0;
+  margin: 0;
+}
+
+/* Đây là phần quan trọng nhất */
+.user-menu li button {
+  display: block;
+  /* 👈 Yêu cầu 1: Hiển thị dạng khối (block) */
+  width: 100%;
+  /* 👈 Yêu cầu 2: Chiếm 100% chiều rộng */
+  padding: 10px 20px;
+  /* 👈 Giống trang home */
+  white-space: nowrap;
+  /* 👈 Đảm bảo chữ không bị xuống hàng */
+
+  /* Reset style của button */
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  /* Căn chữ về bên trái */
+
+  /* Font chữ */
+  color: #333;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.user-menu li button:hover {
+  background-color: #f4f1ec;
+  color: #395542;
+}
+
+.hidden {
+  display: none;
+}
+
+/* CSS cho icon user */
+.fa-user {
+  font-size: 20px;
+  color: #fff;
+  transition: color 0.3s ease;
+  margin-top: 6px;
+  margin-left: 15px;
+}
+
+.fa-user:hover {
+  color: #e3c78d;
+  cursor: pointer;
+}
+
+
+/* Responsive (mobile) */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .nav-menu {
+    gap: 20px;
+  }
+  .nav-icons {
+    gap: 15px;
+  }
+}
+/* ====== GIỎ HÀNG - PHONG CÁCH BẢNG ====== */
+.cart-container {
+  max-width: 1000px;
+  margin: 100px auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  font-family: 'Inter', sans-serif;
+}
+
+.cart-container h2 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #2f3e34;
+  margin-bottom: 40px;
+}
+
+/* ===== BẢNG ===== */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+}
+
+.cart-table th, .cart-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #e6e6e6;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cart-table th {
+  background-color: #f6f7f5;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #395542;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.cart-item-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cart-item-name {
+  text-align: left;
+  font-weight: 500;
+  color: #333;
+}
+
+.cart-item-price {
+  color: #395542;
+  font-weight: 500;
+}
+
+.cart-subtotal {
+  color: #e07a5f;
+  font-weight: 600;
+}
+
+/* ===== SỐ LƯỢNG ===== */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.quantity-control button {
+  background: #e9ece7;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  color: #2f3e34;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.quantity-control button:hover {
+  background: #d9dfd7;
+}
+
+.quantity-control input {
+  width: 45px;
+  height: 28px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+/* ===== TỔNG CỘNG ===== */
+.cart-summary {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.cart-summary h3 {
+  font-size: 18px;
+  color: #2f3e34;
+  margin-bottom: 20px;
+}
+
+.cart-summary .btn-primary {
+  background-color: #395542;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cart-summary .btn-primary:hover {
+  background-color: #4e6d56;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .cart-table th, .cart-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .cart-item-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .quantity-control input {
+    width: 35px;
+  }
+}
+.btn-remove {
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-remove:hover {
+  background-color: #d9363e;
+}
+/* Ẩn mũi tên tăng giảm mặc định trong input number */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Căn chỉnh ô nhập số */
+.quantity-control input[type=number] {
+  width: 45px;
+  text-align: center;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+/* Style cho các nút cộng trừ */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.quantity-control button {
+  background-color: #2f4730;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.quantity-control button:hover {
+  background-color: #3a5a38;
+}
+
+/* ===== POPUP TÌM KIẾM ===== */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  margin: 0;
+  padding: 0;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+.popup-container {
+  background: #fff;
+  padding: 20px;
+  max-width: 900px;
+  width: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  position: relative;
+  overflow-y: auto;
+  max-height: 80vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#popupProducts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* ===== SEARCH BAR ===== */
+/* Search bar: fixed dưới navbar, nổi trên nội dung */
+.search-bar {
+  display: none;
+  position: fixed;      /* fixed để luôn nằm ngay dưới navbar hiện tại */
+  top: 70px;            /* mặc định; JS sẽ cập nhật chính xác khi bật */
+  left: 0;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  z-index: 9999;        /* nổi trên mọi thứ */
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Hiển thị khi bật */
+.search-bar.show {
+  display: flex !important;
+}
+
+/* Ẩn bằng class hidden (nếu bạn vẫn dùng hidden) */
+.hidden { display: none; }
+
+.search-bar input {
+  width: 400px;        
+  height: 40px;         
+  padding: 8px 12px;  
+  border: 1px solid #ccc;
+  border-radius: 6px;  
+  font-size: 16px;      
+  outline: none;        
+  transition: all 0.2s ease;
+}
+
+.search-bar input:focus {
+  border-color: #395542;    
+  box-shadow: 0 0 5px rgba(255, 140, 148, 0.3);
+}
+
+.search-bar .filter-btn {
+  height: 40px;             
+  padding: 0 20px;           
+  background-color: #395542; 
+  color: #fff;             
+  border: none;             
+  border-radius: 6px;      
+  font-size: 16px;           
+  cursor: pointer;           
+  transition: all 0.2s ease; 
+}
+
+.search-bar .filter-btn:hover {
+  background-color: #AC845C;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Nút dấu tích trong search bar */
+.search-submit-btn {
+  background-color: #395542;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.search-submit-btn:hover {
+  background-color: #AC845C;
+  transform: scale(1.05);
+}
+
+.search-submit-btn i {
+  font-size: 16px;
+}
+
+/* ===== Ô LỌC NHỎ GỌN DÍNH NÚT LỌC ===== */
+/* Nút lọc + popup chung khối để canh dính nhau */
+.filter-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Popup dính sát nút "Lọc" */
+.filter-popup {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: #b77746;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  width: 220px;
+  display: none;
+  z-index: 9999;
+  animation: slideDown 0.25s ease-out;
+  color: #fff8f2;
+}
+
+/* Khi hiện */
+.filter-popup.show {
+  display: block;
+}
+
+/* Bên trong popup */
+.filter-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-content label {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.filter-content select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background-color: #fff;
+  color: #333;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-content button {
+  margin-top: 8px;
+  background-color: #fff;
+  color: #b77746;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filter-content button:hover {
+  background-color: #f5e2d4;
+}
+
+/* Hiệu ứng trượt mượt */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

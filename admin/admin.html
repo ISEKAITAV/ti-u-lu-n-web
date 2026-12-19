@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị - LA CUISINE NGỌT</title>
+
+    <!-- Preload font để tránh FOUT (Flash of Unstyled Text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inspiration&display=block" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <!-- PDF Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Auth check script -->
+    <script src="../assets/js/auth-check.js"></script>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a class="logo">La Cuisine Ngọt</a>
+                <nav class="main-nav">
+                    <a class="nav-link" onclick="showPage('products')">Sản phẩm</a>
+                    <a class="nav-link" onclick="showPage('orders')">Đơn hàng</a>
+                    <a class="nav-link" onclick="showPage('users')">Người dùng</a>
+                    <a class="nav-link" onclick="showPage('reports')">Báo cáo</a>
+                    <a class="nav-link" onclick="showPage('promotions')">Khuyến mãi</a>
+                    <a class="nav-link" onclick="showPage('complaints')">Khiếu nại</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="user-menu" style="position: relative;">
+                    <button id="userMenuBtn" class="icon-btn" aria-label="Tài khoản"
+                        style="background: none; border: none; cursor: pointer; padding: 8px;">
+                        <i class="fas fa-user icon"></i>
+                    </button>
+                    <div id="userDropdown" class="dropdown-menu"
+                        style="display:none; position:absolute; right:0; top:100%; background:#fff; border:1px solid #e5e7eb; border-radius:8px; box-shadow:0 10px 20px rgba(0,0,0,0.12); min-width:180px; z-index:1000;">
+                        <a href="../pages/home/home.html" id="logoutBtn" onclick="logout()" style="display:block; width:100%; text-align:left; padding:10px 12px;
+                                    background:transparent; border:none; cursor:pointer; color:#c92a2a;
+                                    transition: background 0.2s;" onmouseover="this.style.background='#f8f9fa'"
+                            onmouseout="this.style.background='transparent'">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page: Quản lý sản phẩm -->
+    <div id="products-page" class="page-content active">
+        <div class="content-container">
+            <h2 class="page-title">QUẢN LÝ SẢN PHẨM</h2>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="product-search" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <select class="filter-select" id="category-filter">
+                    <option value="">Tất cả danh mục</option>
+                    <option value="Entremet">Entremet</option>
+                    <option value="Mousse">Mousse</option>
+                    <option value="Truyền thống">Truyền thống</option>
+                    <option value="Phụ kiện">Phụ kiện</option>
+                </select>
+                <button class="btn-secondary" onclick="filterProducts()">Lọc</button>
+                <button class="btn-primary" onclick="showAddProductModal()">
+                    <span>Thêm sản phẩm</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>HÌNH</th>
+                            <th>TÊN BÁNH</th>
+                            <th>DANH MỤC</th>
+                            <th>GIÁ</th>
+                            <th>SL</th>
+                            <th>TRẠNG THÁI</th>
+                            <th>THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Quản lý đơn hàng -->
+    <div id="orders-page" class="page-content">
+        <div class="content-container">
+            <h2 class="page-title">QUẢN LÝ ĐƠN HÀNG</h2>
+
+            <div class="order-search-section">
+                <div class="search-box-order">
+                    <input type="text" id="order-search" class="search-input" placeholder="Nhập mã đơn hàng...">
+                    <button class="search-btn-order" onclick="searchOrders()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="order-filter-tabs">
+                    <button class="order-tab-btn active" onclick="filterOrders('all', this)">Tất cả</button>
+                    <button class="order-tab-btn" onclick="filterOrders('pending', this)">Chờ xử lý</button>
+                    <button class="order-tab-btn" onclick="filterOrders('order_received', this)">Đã nhận đơn</button>
+                    <button class="order-tab-btn" onclick="filterOrders('preparing', this)">Đang chuẩn bị</button>
+                    <button class="order-tab-btn" onclick="filterOrders('delivering', this)">Đang giao</button>
+                    <button class="order-tab-btn" onclick="filterOrders('delivery_successful', this)">Giao hàng thành
+                        công</button>
+                    <button class="order-tab-btn" onclick="filterOrders('delivery_failed', this)">Giao hàng thất
+                        bại</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table orders-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Quản lý người dùng -->
+    <div id="users-page" class="page-content">
+        <div class="content-container">
+            <h2 class="page-title">QUẢN LÝ NGƯỜI DÙNG</h2>
+
+            <div class="user-search-bar">
+                <div class="search-box-round">
+                    <input type="text" id="user-search" placeholder="Nhập tài khoản để tìm kiếm..."
+                        class="search-input-round">
+                </div>
+                <button class="icon-btn-round" onclick="searchUsers()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <!-- <button class="icon-btn-round" onclick="showAddUserModal()">
+                    <i class="fas fa-user-plus"></i>
+                </button> -->
+            </div>
+
+            <div class="user-tabs">
+                <button class="user-tab-btn active" onclick="filterUsers('all')">Tất cả</button>
+                <button class="user-tab-btn" onclick="filterUsers('admin')">Quản trị viên</button>
+                <button class="user-tab-btn" onclick="filterUsers('staff')">Nhân viên</button>
+                <button class="user-tab-btn" onclick="filterUsers('customer')">Khách hàng</button>
+            </div>
+
+            <div class="user-cards-container" id="users-container">
+                <!-- User cards will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Báo cáo -->
+    <div id="reports-page" class="page-content">
+        <div class="content-container">
+            <div class="report-header-section">
+                <h2 class="page-title">QUẢN LÝ BÁO CÁO</h2>
+                <button id="export-pdf-btn" class="export-pdf-btn" onclick="exportReportToPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    Xuất PDF
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon-circle blue-bg">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">DOANH THU</div>
+                        <div class="stat-value" id="revenue-stat">23,100,000 VNĐ</div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon-circle green-bg">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">ĐƠN HÀNG</div>
+                        <div class="stat-value" id="orders-stat">45</div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon-circle orange-bg">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">ĐÃ GIAO</div>
+                        <div class="stat-value" id="delivered-stat">30</div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon-circle purple-bg">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">KHÁCH HÀNG MỚI</div>
+                        <div class="stat-value" id="customers-stat">12</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-box">
+                    <h3 class="chart-header">Doanh thu (tháng) (VNĐ)</h3>
+                    <div class="report-time-filters"
+                        style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px; margin-top: 10px;">
+                        <label style="font-weight: 600;">Năm:</label>
+                        <select id="report-year-select" class="form-input" style="width: 120px;"
+                            onchange="loadReportByMonth()">
+                            <!-- Will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3 class="chart-header">Sản phẩm</h3>
+                    <div class="report-time-filters"
+                        style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px; margin-top: 10px;">
+                        <label style="font-weight: 600;">Tháng:</label>
+                        <select id="report-month-select" class="form-input" style="width: 150px;"
+                            onchange="loadReportByMonth()">
+
+                            <option value="01">Tháng 1</option>
+                            <option value="02">Tháng 2</option>
+                            <option value="03">Tháng 3</option>
+                            <option value="04">Tháng 4</option>
+                            <option value="05">Tháng 5</option>
+                            <option value="06">Tháng 6</option>
+                            <option value="07">Tháng 7</option>
+                            <option value="08">Tháng 8</option>
+                            <option value="09">Tháng 9</option>
+                            <option value="10">Tháng 10</option>
+                            <option value="11">Tháng 11</option>
+                            <option value="12">Tháng 12</option>
+                        </select>
+                    </div>
+                    <canvas id="categoryChart"></canvas>
+                    <div class="chart-legend" id="product-chart-legend">
+                        <!-- Legend sẽ được tạo động từ JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="top-products-section">
+                <div class="section-header-green">
+                    CHI TIẾT DOANH THU THEO SẢN PHẨM
+                </div>
+                <table class="products-report-table">
+                    <thead>
+                        <tr>
+                            <th>TÊN SẢN PHẨM</th>
+                            <th>SỐ LƯỢNG BÁN</th>
+                            <th>DOANH THU (VNĐ)</th>
+                            <th>TỶ LỆ DOANH THU (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-products-tbody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Khuyến mãi -->
+    <div id="promotions-page" class="page-content">
+        <div class="content-container">
+            <h2 class="page-title">QUẢN LÝ KHUYẾN MÃI</h2>
+
+            <div class="promo-form-section">
+                <h3 class="section-subtitle">Tạo khuyến mãi mới</h3>
+                <div class="promo-form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Mã khuyến mãi</label>
+                        <input type="text" id="promo-code" class="form-input" placeholder="Nhập mã khuyến mãi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tên khuyến mãi</label>
+                        <input type="text" id="promo-name" class="form-input" placeholder="Nhập tên khuyến mãi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Loại khuyến mãi</label>
+                        <select class="form-input" id="promo-type">
+                            <option value="">Chọn loại khuyến mãi</option>
+                            <option value="percent">Giảm giá %</option>
+                            <option value="fixed_amount">Giảm giá VNĐ</option>
+                            <option value="free_shipping">Miễn phí vận chuyển</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ngày bắt đầu</label>
+                        <input type="date" id="promo-start" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ngày kết thúc</label>
+                        <input type="date" id="promo-end" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Giá trị giảm</label>
+                        <input type="number" id="promo-value" class="form-input" placeholder="Nhập giá trị">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Số lượng mã</label>
+                        <input type="number" id="promo-quantity" class="form-input" placeholder="Nhập số lượng">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Điều kiện áp dụng</label>
+                        <input type="text" id="promo-condition" class="form-input"
+                            placeholder="VD: Đơn hàng từ 500,000đ">
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">URL hình ảnh</label>
+                        <input type="text" id="promo-image-url" class="form-input"
+                            placeholder="VD: assets/images/promo.jpg">
+                    </div>
+                </div>
+                <button class="btn-create-promo" onclick="createPromotion()">Tạo khuyến mãi mới</button>
+            </div>
+
+            <div class="promo-list-section">
+                <h3 class="section-subtitle">Danh sách khuyến mãi</h3>
+                <div class="promo-filter-tabs">
+                    <button class="promo-tab-btn active" onclick="filterPromotions('all')">Tất cả</button>
+                    <button class="promo-tab-btn" onclick="filterPromotions('pending')">Chưa áp dụng</button>
+                    <button class="promo-tab-btn" onclick="filterPromotions('active')">Đang áp dụng</button>
+                    <button class="promo-tab-btn" onclick="filterPromotions('expired')">Đã phát hết</button>
+                </div>
+
+                <div class="promo-cards-grid" id="promos-container">
+                    <!-- Promo cards will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Khiếu nại -->
+    <div id="complaints-page" class="page-content">
+        <div class="content-container">
+            <h2 class="page-title">QUẢN LÝ KHIẾU NẠI</h2>
+
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="complaint-search" class="search-input" placeholder="Tìm kiếm khiếu nại...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button class="tab-btn active" onclick="filterComplaints('all')">Tất cả</button>
+                <button class="tab-btn" onclick="filterComplaints('pending')">Chưa xử lý</button>
+                <button class="tab-btn" onclick="filterComplaints('resolved')">Đã xử lý</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã KN</th>
+                            <th>Mã đơn hàng</th>
+                            <th>Khách hàng</th>
+                            <th>Nội dung</th>
+                            <th>Ngày tạo</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaints-tbody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Product -->
+    <div id="productModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="product-modal-title">Thêm sản phẩm mới</h3>
+                <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid-2col">
+                    <div class="form-group">
+                        <label class="form-label">Tên sản phẩm *</label>
+                        <input type="text" id="product-name" class="form-input" placeholder="Nhập tên sản phẩm">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Danh mục *</label>
+                        <select id="product-category" class="form-input">
+                            <option value="">Chọn danh mục</option>
+                            <!-- Categories will be loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Giá (VNĐ) *</label>
+                        <input type="number" id="product-price" class="form-input" placeholder="Nhập giá">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Số lượng *</label>
+                        <input type="number" id="product-quantity" class="form-input" placeholder="Nhập số lượng"
+                            min="0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Mô tả</label>
+                        <textarea id="product-description" class="form-textarea" rows="4"
+                            placeholder="Nhập mô tả sản phẩm"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Giới thiệu ngắn (Short Intro)</label>
+                        <textarea id="product-short-intro" class="form-textarea" rows="2"
+                            placeholder="VD: &lt;b&gt;Hoa hồng – Vải thiều – Mâm xôi&lt;/b&gt;"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Đoạn văn ngắn (Short Paragraph)</label>
+                        <textarea id="product-short-paragraph" class="form-textarea" rows="3"
+                            placeholder="Nhập đoạn văn ngắn giới thiệu sản phẩm"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Cấu trúc bánh (Structure)</label>
+                        <textarea id="product-structure" class="form-textarea" rows="6"
+                            placeholder="VD: &lt;ul&gt;&lt;li&gt;&lt;b&gt;Lớp 1:&lt;/b&gt; ...&lt;/li&gt;&lt;/ul&gt;"></textarea>
+                        <small style="color: #666; font-size: 12px;">Có thể sử dụng HTML để format</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Hướng dẫn sử dụng (Usage)</label>
+                        <textarea id="product-usage" class="form-textarea" rows="5"
+                            placeholder="VD: &lt;ul class='no-dot'&gt;&lt;li&gt;Bảo quản...&lt;/li&gt;&lt;/ul&gt;"></textarea>
+                        <small style="color: #666; font-size: 12px;">Có thể sử dụng HTML để format</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Quà tặng kèm (Bonus)</label>
+                        <textarea id="product-bonus" class="form-textarea" rows="4"
+                            placeholder="VD: &lt;ul class='no-dot'&gt;&lt;li&gt;Bộ dao, muỗng...&lt;/li&gt;&lt;/ul&gt;"></textarea>
+                        <small style="color: #666; font-size: 12px;">Có thể sử dụng HTML để format</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Hình ảnh sản phẩm</label>
+                        <input type="text" id="product-image-url" class="form-input"
+                            placeholder="Nhập đường dẫn ảnh (vd: assets/images/banh.jpg)">
+                        <small style="color: #666; font-size: 12px;">
+                            Lưu ý: Đường dẫn bắt đầu từ thư mục gốc dự án
+                        </small>
+                    </div>
+                </div>
+                <input type="hidden" id="product-id">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('productModal')">Hủy</button>
+                <button class="btn-primary" onclick="saveProduct()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Order Detail -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="order-modal-title">Chi tiết đơn hàng</h3>
+                <button class="modal-close" onclick="closeModal('orderModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="order-modal-body">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('orderModal')">Đóng</button>
+                <select id="order-status-select" class="form-input" style="margin-right: 8px;">
+                    <option value="pending">Chờ xử lý</option>
+                    <option value="order_received">Đã nhận đơn</option>
+                    <option value="preparing">Đang chuẩn bị</option>
+                    <option value="delivering">Đang giao</option>
+                    <option value="delivery_successful">Giao hàng thành công</option>
+                    <option value="delivery_failed">Giao hàng thất bại</option>
+                </select>
+                <button class="btn-primary" onclick="updateOrderStatus()">Cập nhật trạng thái</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit User -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="user-modal-title">Thêm người dùng mới</h3>
+                <button class="modal-close" onclick="closeModal('userModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid-2col">
+                    <div class="form-group">
+                        <label class="form-label">Họ tên *</label>
+                        <input type="text" id="user-fullname" class="form-input" placeholder="Nhập họ tên">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Loại tài khoản *</label>
+                        <select id="user-role" class="form-input">
+                            <option value="customer">Khách hàng</option>
+                            <option value="staff">Nhân viên</option>
+                            <option value="admin">Quản trị viên</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Số điện thoại *</label>
+                        <input type="tel" id="user-phone" class="form-input" placeholder="Nhập số điện thoại">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" id="user-email" class="form-input" placeholder="Nhập email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái</label>
+                        <select id="user-status" class="form-input">
+                            <option value="active">Hoạt động</option>
+                            <option value="inactive">Không hoạt động</option>
+                            <option value="banned">Bị khóa</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Địa chỉ</label>
+                        <input type="text" id="user-address" class="form-input" placeholder="Nhập địa chỉ">
+                    </div>
+                </div>
+                <input type="hidden" id="user-id">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('userModal')">Hủy</button>
+                <!-- <button class="btn-primary" onclick="saveUser()">Lưu</button> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Complaint Detail -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="complaint-modal-title">Chi tiết khiếu nại</h3>
+                <button class="modal-close" onclick="closeModal('complaintModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="complaint-modal-body">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('complaintModal')">Đóng</button>
+                <select id="complaint-status-select" class="form-input" style="margin-right: 8px;">
+                    <option value="pending">Chưa xử lý</option>
+                    <option value="resolved">Đã xử lý</option>
+                </select>
+                <button class="btn-primary" onclick="updateComplaintStatus()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Promotion Detail -->
+    <div id="promoDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="promo-detail-title">Chi tiết khuyến mãi</h3>
+                <button class="modal-close" onclick="closeModal('promoDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="promo-detail-body">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger"
+                    onclick="deletePromotion(window.currentPromoId); closeModal('promoDetailModal');">Xóa</button>
+                <button class="btn-secondary" onclick="closeModal('promoDetailModal')">Đóng</button>
+                <button class="btn-primary" onclick="openEditPromoModal(); closeModal('promoDetailModal');">Chỉnh
+                    sửa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Promotion -->
+    <div id="promoEditModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Chỉnh sửa khuyến mãi</h3>
+                <button class="modal-close" onclick="closeModal('promoEditModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid-2col">
+                    <div class="form-group">
+                        <label class="form-label">Mã khuyến mãi *</label>
+                        <input type="text" id="edit-promo-code" class="form-input" placeholder="Nhập mã khuyến mãi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tên khuyến mãi *</label>
+                        <input type="text" id="edit-promo-name" class="form-input" placeholder="Nhập tên khuyến mãi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Loại khuyến mãi *</label>
+                        <select class="form-input" id="edit-promo-type">
+                            <option value="">Chọn loại khuyến mãi</option>
+                            <option value="percent">Giảm giá %</option>
+                            <option value="fixed_amount">Giảm giá VNĐ</option>
+                            <option value="free_shipping">Miễn phí vận chuyển</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Giá trị giảm</label>
+                        <input type="number" id="edit-promo-value" class="form-input" placeholder="Nhập giá trị">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Đơn hàng tối thiểu</label>
+                        <input type="number" id="edit-promo-min-order" class="form-input"
+                            placeholder="Nhập đơn hàng tối thiểu">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Số lượng mã</label>
+                        <input type="number" id="edit-promo-quantity" class="form-input" placeholder="Nhập số lượng">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ngày bắt đầu *</label>
+                        <input type="datetime-local" id="edit-promo-start" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ngày kết thúc *</label>
+                        <input type="datetime-local" id="edit-promo-end" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái</label>
+                        <select class="form-input" id="edit-promo-status">
+                            <option value="pending">Chờ kích hoạt</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="expired">Đã hết hạn</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">URL hình ảnh</label>
+                        <input type="text" id="edit-promo-image-url" class="form-input"
+                            placeholder="VD: assets/images/promo.jpg">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('promoEditModal')">Hủy</button>
+                <button class="btn-primary" onclick="updatePromotion()">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

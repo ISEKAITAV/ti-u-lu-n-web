@@ -1,0 +1,1605 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Home Page Specific Styles */
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: #395542;
+  /* xanh rêu đậm */
+  padding: 10px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.nav-logo a {
+  color: #fff;
+  font-family: 'Inspiration', cursive;
+  font-size: 52px;
+  font-weight: 200;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* Menu */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  padding: 0;
+  margin-right: -70px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  /* Viết hoa toàn bộ */
+  transition: color 0.3s;
+
+}
+
+.nav-menu a:hover {
+  color: #e3c78d;
+  /* vàng nhạt khi hover */
+}
+
+/* Icons bên phải */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-icons a {
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+  left: 270px;
+}
+
+.nav-icons a:hover {
+  color: #e3c78d;
+}
+
+/* Giỏ hàng */
+.nav-cart {
+  position: relative;
+}
+
+.nav-login {
+  margin-left: 285px;
+  margin-right: 50px;
+}
+
+.nav-login:hover {
+  color: #e3c78d;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-menu {
+    gap: 20px;
+  }
+
+  .nav-icons {
+    gap: 15px;
+  }
+}
+
+/* Account Section */
+.account-section {
+  background-color: #EDDECD;
+  min-height: 90vh;
+  padding: 50px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.account-container {
+  display: flex;
+  background-color: #EDDECD;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  position: relative;
+  z-index: 10;
+
+  background-color: #fff;
+  border-radius: 20px;
+  flex: 0 0 250px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;       /* vẫn giữ bố cục dọc cho tên khách hàng */
+  align-items: center;          /* canh giữa */
+}
+
+.customer-name {
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+
+/* ==== MENU CHO NẰM NGANG === */
+.sidebar-menu {
+  list-style: none;
+
+  display: flex;                /* để thành hàng ngang */
+  justify-content: center;      /* canh giữa */
+  align-items: center;
+
+  gap: 15px;                    /* khoảng cách giữa các mục */
+
+  padding: 0;
+  margin: 0;
+}
+
+
+
+
+
+/* Account Info */
+
+.account-info {
+  flex: 1 1 800px;
+  /* khung chính to hơn */
+  max-width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  min-height: 500px;
+}
+
+.account-title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #000;
+}
+
+.sidebar-menu li {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.sidebar-menu li:hover {
+  background-color: #364D3C;
+  color: #fff;
+}
+
+.info-content h3 {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  font-weight: 500;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #364D3C;
+  width: 100%;
+  height: 40px;
+}
+
+/* Password field */
+.password-field {
+  position: relative;
+}
+
+.password-field i {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  cursor: pointer;
+  color: #364D3C;
+}
+
+/* Button */
+.save-btn {
+  background-color: #364D3C;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  width: 150px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background-color: #445B45;
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: #395542;
+  color: #fff;
+  padding: 40px 100px;
+  font-family: 'Crimson Text', serif;
+  display: flex;
+  /* Use flexbox for easier alignment */
+  flex-direction: column;
+  /* Stack children vertically */
+  justify-content: space-between;
+  /* Push content to top/bottom if height allows */
+  min-height: 200px;
+
+}
+
+/* ===== USER MENU (ẨN MẶC ĐỊNH) ===== */
+.nav-user {
+  position: relative;
+}
+
+.user-menu {
+  position: absolute;
+  top: 45px;
+  /* cách icon user một chút */
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: none;
+  /* ẩn mặc định */
+  min-width: 180px;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.user-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.user-menu li {
+  border-bottom: 1px solid #eee;
+}
+
+.user-menu li:last-child {
+  border-bottom: none;
+}
+
+.user-menu button {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  color: #333;
+  font-family: 'Inter', sans-serif;
+}
+
+.user-menu button:hover {
+  background-color: #f3f3f3;
+}
+
+/* hiệu ứng mờ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ẩn/hiện bằng class JS */
+.user-menu.show {
+  display: block;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+}
+
+.footer-below {
+  text-align: center;
+  /* Center the text */
+  padding-top: 20px;
+  /* Add some padding above it for spacing */
+  margin-top: 130px;
+  /* Add margin-top to separate it from the content above */
+  font-size: 15px;
+
+}
+
+/* Responsive adjustments for footer */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+
+  .footer-below {
+    padding-top: 15px;
+    /* Adjust padding for smaller screens */
+    margin-top: 15px;
+    /* Adjust margin for smaller screens */
+  }
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: 'Inspiration', cursive;
+  font-size: 52px;
+  color: #fff;
+  font-weight: 200;
+  text-decoration: none;
+  letter-spacing: 1px;
+
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2d5016;
+  transition: all 0.3s ease;
+  margin-top: -40px;
+}
+
+.social-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+.footer-right {
+  text-align: right;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.footer-right b {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .product-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-image img {
+    width: 100%;
+  }
+
+  .action-section {
+    align-items: center;
+    width: 100%;
+  }
+
+  .action-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .add-cart,
+  .buy-now {
+    width: 100%;
+  }
+
+  .product-details {
+    margin-left: 0;
+    padding: 0 24px;
+  }
+}
+
+/* === THÊM VÀO CUỐI FILE account.css === */
+
+/* Tái định nghĩa .nav-menu cho đúng (nếu cần) */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  /* Căn giữa các mục menu */
+  gap: 40px;
+  padding: 0;
+  margin: 0;
+  /* Bỏ margin-right cũ */
+}
+
+.nav-icons {
+  /* Xóa style cũ của nav-icons đi */
+  margin-left: 0;
+  gap: 25px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-login {
+  /* Xóa style cũ của nav-login đi */
+  margin-left: 0;
+  margin-right: 0;
+}
+
+
+/* --- CSS CHO MENU THẢ XUỐNG (GIỐNG HOME.CSS) --- */
+.nav-user {
+  position: relative;
+  /* Quan trọng: Để menu con định vị theo */
+  list-style: none;
+  /* Đảm bảo li không có chấm */
+}
+
+.user-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: none;
+  /* JS sẽ kiểm soát cái này */
+  right: 0;
+  top: 40px;
+  /* Cách icon 40px */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  /* Đủ rộng cho các nút */
+  z-index: 1001;
+  /* Nằm trên */
+}
+
+.user-menu button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #333;
+  padding: 8px 10px;
+  width: 100%;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.user-menu button:hover {
+  background-color: #f4f4f4e4;
+}
+
+.user-menu a {
+  text-decoration: none;
+}
+
+.user-menu.hidden {
+  display: none;
+}
+
+/* ================================================= */
+/* ORDERS TABLE STYLES - FINAL FIX (CHỮ KHÔNG DÍNH)  */
+/* ================================================= */
+
+.orders-container {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+#orderHistorySection,
+.info-content {
+  padding: 0;
+  margin: 0;
+}
+
+.orders-table {
+  width: 100%;
+  table-layout: fixed;
+  /* Chia cột cố định */
+  border-collapse: collapse;
+  margin-top: 0;
+}
+
+/* --- CHIA LẠI TỶ LỆ CỘT (ĐÃ CÂN ĐỐI LẠI CHO NÚT KHÔNG TRÀN) --- */
+
+/* 1. Mã đơn: Giữ 14% */
+.orders-table th:nth-child(1),
+.orders-table td:nth-child(1) {
+  width: 14%;
+}
+
+/* 2. Ngày đặt: 11% */
+.orders-table th:nth-child(2),
+.orders-table td:nth-child(2) {
+  width: 11%;
+}
+
+/* 3. Sản phẩm: Giảm xuống 21% (Cũ 23%) */
+.orders-table th:nth-child(3),
+.orders-table td:nth-child(3) {
+  width: 21%;
+}
+
+/* 4. Tổng tiền: 13% */
+.orders-table th:nth-child(4),
+.orders-table td:nth-child(4) {
+  width: 13%;
+}
+
+/* 5. Trạng thái: 13% */
+.orders-table th:nth-child(5),
+.orders-table td:nth-child(5) {
+  width: 13%;
+}
+
+/* 6. Ghi chú: 12% */
+.orders-table th:nth-child(6),
+.orders-table td:nth-child(6) {
+  width: 12%;
+}
+
+/* 7. Nút khiếu nại: Tăng lên 16% (Cũ 12% -> Quá chật) */
+.orders-table th:nth-child(7),
+.orders-table td:nth-child(7) {
+  width: 16%;
+}
+
+
+/* --- HEADER (TIÊU ĐỀ) --- */
+.orders-table thead {
+  background-color: #2d5016;
+  color: white;
+}
+
+.orders-table thead th {
+  padding: 12px 6px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  /* QUAN TRỌNG: white-space normal để chữ tự xuống dòng, không đè sang cột khác */
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* --- BODY (NỘI DUNG) --- */
+.orders-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.orders-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.orders-table tbody td {
+  padding: 10px 6px;
+  font-size: 13px;
+  color: #333;
+  vertical-align: middle;
+  word-wrap: break-word;
+  /* Tự xuống dòng */
+  line-height: 1.4;
+}
+
+.orders-table tbody td strong {
+  color: #2d5016;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.orders-table .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  width: auto;
+  min-width: 120px;
+  white-space: normal;
+  letter-spacing: 0.2px;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orders-table .status-default {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.orders-table .status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2);
+}
+
+.orders-table .status-order_received {
+  background-color: #e0f2fe;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+.orders-table .status-preparing {
+  background-color: #fce7f3;
+  color: #be185d;
+  box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.2);
+}
+
+.orders-table .status-delivering {
+  background-color: #ede9fe;
+  color: #5b21b6;
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2);
+}
+
+.orders-table .status-delivery_successful {
+  background-color: #dcfce7;
+  color: #166534;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
+}
+
+.orders-table .status-delivery_failed,
+.orders-table .status-cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2);
+}
+
+.orders-table .status-confirmed {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+.complaint-btn {
+  width: 100%;
+  padding: 6px 0;
+  font-size: 11px;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 1024px) {
+  .orders-table {
+    min-width: 850px;
+    /* Đảm bảo bảng không bị nát trên màn nhỏ */
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/**/
+/* Search bar: fixed dưới navbar, nổi trên nội dung */
+.search-bar {
+  display: none;
+  position: fixed;
+  /* fixed để luôn nằm ngay dưới navbar hiện tại */
+  top: 70px;
+  /* mặc định; JS sẽ cập nhật chính xác khi bật */
+  left: 0;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  /* nổi trên mọi thứ */
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Hiển thị khi bật */
+.search-bar.show {
+  display: flex !important;
+}
+
+/* Ẩn bằng class hidden (nếu bạn vẫn dùng hidden) */
+.hidden {
+  display: none;
+}
+
+.search-bar input {
+  width: 400px;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-bar input:focus {
+  border-color: #395542;
+  box-shadow: 0 0 5px rgba(255, 140, 148, 0.3);
+}
+
+.search-bar .filter-btn {
+  height: 40px;
+  padding: 0 20px;
+  background-color: #395542;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-bar .filter-btn:hover {
+  background-color: #AC845C;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Nút dấu tích trong search bar */
+.search-submit-btn {
+  background-color: #395542;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.search-submit-btn:hover {
+  background-color: #AC845C;
+  transform: scale(1.05);
+}
+
+.search-submit-btn i {
+  font-size: 16px;
+}
+
+/* ===== Ô LỌC NHỎ GỌN DÍNH NÚT LỌC ===== */
+/* Nút lọc + popup chung khối để canh dính nhau */
+.filter-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Popup dính sát nút "Lọc" */
+.filter-popup {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: #b77746;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  width: 220px;
+  display: none;
+  z-index: 9999;
+  animation: slideDown 0.25s ease-out;
+  color: #fff8f2;
+}
+
+/* Khi hiện */
+.filter-popup.show {
+  display: block;
+}
+
+/* Bên trong popup */
+.filter-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-content label {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.filter-content select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background-color: #fff;
+  color: #333;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-content button {
+  margin-top: 8px;
+  background-color: #fff;
+  color: #b77746;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filter-content button:hover {
+  background-color: #f5e2d4;
+}
+
+
+/* Hiệu ứng trượt mượt */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filter-popup.show {
+  display: block;
+}
+
+/* Nội dung bên trong popup */
+.filter-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-content label {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.filter-content select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background-color: #fff;
+  color: #333;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-content button {
+  margin-top: 8px;
+  background-color: #fff;
+  color: #b77746;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filter-content button:hover {
+  background-color: #f5e2d4;
+}
+
+/* Nền xám khi bật tìm kiếm */
+body.searching::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 800;
+}
+
+/* Ô kết quả tìm kiếm hiển thị dưới thanh */
+.search-results {
+  position: absolute;
+  top: 100%;
+  /* ngay dưới thanh tìm kiếm */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 800px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  z-index: 1000;
+  display: none;
+}
+
+.search-results.show {
+  display: block;
+}
+
+.search-results .product-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.search-results .product-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  margin-right: 15px;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  margin: 0;
+  padding: 0;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+.popup-container {
+  background: #fff;
+  padding: 20px;
+  max-width: 900px;
+  width: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow-y: auto;
+  max-height: 80vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#popupProducts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Ẩn vùng lọc rỗng */
+#filteredProducts.products-grid:empty {
+  display: none !important;
+}
+
+/* Nếu có nội dung thì hiển thị dạng lưới như cũ */
+#filteredProducts.products-grid {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ================================ */
+/* ✨ NÂNG CẤP GIAO DIỆN KẾT QUẢ TÌM KIẾM */
+/* ================================ */
+
+#popupProducts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 25px;
+  padding: 10px;
+}
+
+#popupProducts .product-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+#popupProducts .product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+#popupProducts .product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+  transition: transform 0.3s ease;
+}
+
+#popupProducts .product-card:hover img {
+  transform: scale(1.05);
+}
+
+#popupProducts .product-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d4739;
+  font-family: 'Inter', sans-serif;
+  margin: 14px 0 6px;
+}
+
+#popupProducts .product-card p {
+  color: #3a5a40;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-family: 'Crimson Text', serif;
+}
+
+/* ================================================= */
+/* HIỆU ỨNG CHUNG CHO POPUP */
+/* ================================================= */
+
+/* Keyframes cho hiệu ứng mở popup */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Bắt đầu hơi thấp hơn */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keyframes cho hiệu ứng đóng popup (tùy chọn) */
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Trượt xuống và mờ dần */
+  }
+}
+
+
+/* ================================================= */
+/* STYLING CHO NÚT KHIẾU NẠI TRONG BẢNG ĐƠN HÀNG */
+/* ================================================= */
+.complaint-btn {
+  background-color: #395542;
+  /* Màu xanh lá cây đậm */
+  color: white;
+  padding: 8px 16px;
+  /* Tăng padding để nút lớn hơn */
+  border-radius: 8px;
+  /* Bo góc nhiều hơn */
+  border: none;
+  cursor: pointer;
+  font-size: 0.95em;
+  /* Kích thước chữ vừa phải */
+  font-weight: 600;
+  /* Chữ đậm */
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* Đổ bóng nhẹ nhàng */
+  white-space: nowrap;
+  /* Đảm bảo nút không bị ngắt dòng */
+}
+
+.complaint-btn:hover {
+  background-color: #679c78;
+  /* Màu xanh lá cây nhạt hơn khi hover */
+  transform: translateY(-2px);
+  /* Hiệu ứng nhấc nhẹ lên */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  /* Đổ bóng sâu hơn */
+}
+
+
+/* ================================================= */
+/* STYLING CHO OVERLAY CỦA POPUP KHIẾU NẠI */
+/* ================================================= */
+#complaintOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  /* Nền mờ tối hơn để làm nổi bật popup */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  /* Đảm bảo popup ở trên cùng */
+
+  /* Hiệu ứng mờ dần cho overlay */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#complaintOverlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#complaintOverlay.hidden {
+  display: none;
+  /* Sử dụng class 'hidden' chỉ khi cần loại bỏ khỏi luồng */
+}
+
+/* ================================================= */
+/* STYLING CHO NỘI DUNG CHÍNH CỦA POPUP KHIẾU NẠI */
+/* ================================================= */
+#complaintOverlay .popup-content-wrapper {
+  /* Thêm wrapper này vào HTML để áp dụng animation */
+  background-color: #ffffff;
+  border-radius: 12px;
+  /* Bo góc mềm mại */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  /* Đổ bóng sâu, nổi bật */
+  padding: 30px;
+  /* Tăng padding bên trong */
+  width: 100%;
+  max-width: 500px;
+  /* Giới hạn chiều rộng tối đa */
+  margin: 20px;
+  /* Khoảng cách với các cạnh màn hình trên di động */
+
+  /* Animation khi mở */
+  animation: fadeInUp 0.4s ease-out forwards;
+  /* Áp dụng hiệu ứng fadeInUp */
+  opacity: 0;
+  /* Mặc định ẩn để animation bắt đầu từ 0 */
+}
+
+/* Animation khi đóng (tùy chọn) */
+#complaintOverlay.closing .popup-content-wrapper {
+  animation: fadeOutDown 0.3s ease-in forwards;
+}
+
+#complaintOverlay h2 {
+  font-size: 2.2em;
+  /* Tiêu đề lớn hơn */
+  font-weight: 800;
+  /* Rất đậm */
+  color: #2d5016;
+  /* Màu xanh lá đậm của thương hiệu */
+  text-align: center;
+  margin-bottom: 25px;
+  /* Khoảng cách dưới tiêu đề */
+  letter-spacing: -0.5px;
+  /* Giãn cách chữ nhẹ */
+}
+
+#complaintForm {
+  margin-top: 0;
+  /* Đặt lại margin-top nếu có xung đột */
+}
+
+#complaintForm label {
+  display: block;
+  font-size: 1em;
+  /* Kích thước chữ tiêu chuẩn */
+  font-weight: 600;
+  /* Chữ đậm cho label */
+  color: #333;
+  /* Màu chữ gần đen */
+  margin-bottom: 8px;
+  /* Khoảng cách dưới label */
+}
+
+#complaintForm input[type="text"],
+#complaintForm textarea {
+  width: 100%;
+  padding: 12px 15px;
+  /* Tăng padding cho input/textarea */
+  border: 1px solid #ddd;
+  /* Viền nhẹ nhàng */
+  border-radius: 8px;
+  /* Bo góc mềm mại */
+  font-size: 1.0em;
+  /* Kích thước chữ trong input */
+  color: #333;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+  /* Chỉ cho phép resize theo chiều dọc */
+  min-height: 120px;
+  /* Chiều cao tối thiểu cho textarea */
+  box-sizing: border-box;
+  /* Đảm bảo padding không làm tăng width */
+}
+
+#complaintForm input[type="text"]:focus,
+#complaintForm textarea:focus {
+  outline: none;
+  border-color: #679c78;
+  /* Viền xanh khi focus */
+  box-shadow: 0 0 0 3px rgba(103, 156, 120, 0.3);
+  /* Vòng sáng khi focus */
+}
+
+#complaintForm textarea {
+  line-height: 1.5;
+  /* Dễ đọc hơn */
+}
+
+.complaint-actions {
+  /* Tạo class cho div chứa nút */
+  display: flex;
+  justify-content: flex-end;
+  /* Nút nằm bên phải */
+  gap: 15px;
+  /* Khoảng cách giữa các nút */
+  margin-top: 25px;
+  /* Khoảng cách trên nhóm nút */
+}
+
+.complaint-actions button {
+  padding: 10px 22px;
+  /* Padding cho nút submit/hủy */
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.complaint-actions button[type="submit"] {
+  background-color: #395542;
+  /* Màu xanh lá cây đậm */
+  color: white;
+  border: none;
+}
+
+.complaint-actions button[type="submit"]:hover {
+  background-color: #2d4533;
+  /* Đậm hơn khi hover */
+  transform: translateY(-1px);
+}
+
+.complaint-actions #closeComplaintPopup {
+  background-color: #e0e0e0;
+  /* Màu xám nhẹ */
+  color: #555;
+  border: none;
+}
+
+.complaint-actions #closeComplaintPopup:hover {
+  background-color: #c0c0c0;
+  /* Xám đậm hơn khi hover */
+  transform: translateY(-1px);
+}
+
+/* Nút Xem Khiếu Nại (Màu cam đất để nổi bật nhưng không gắt) */
+.view-complaint-btn {
+  background-color: #d97706;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  width: auto;
+  max-width: 100%;
+}
+
+.view-complaint-btn:hover {
+  background-color: #b45309;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================================= */
+/* STYLING CHO POPUP XEM CHI TIẾT KHIẾU NẠI (MỚI) */
+/* ================================================= */
+
+/* 1. Overlay (Nền mờ) */
+#viewComplaintOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  /* Tối hơn chút để tập trung */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  /* Hiệu ứng ẩn/hiện */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Class để hiện popup */
+#viewComplaintOverlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#viewComplaintOverlay.hidden {
+  display: none;
+}
+
+/* 2. Khung nội dung chính */
+#viewComplaintOverlay .popup-content-wrapper {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 600px;
+  /* Rộng hơn popup gửi một chút */
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  max-height: 90vh;
+  /* Tránh bị tràn màn hình dọc */
+  overflow-y: auto;
+  /* Cuộn nếu dài */
+}
+
+#viewComplaintOverlay.show .popup-content-wrapper {
+  transform: translateY(0);
+}
+
+/* 3. Tiêu đề */
+#viewComplaintOverlay h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d5016;
+  /* Màu xanh thương hiệu */
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+/* 4. Các ô nội dung (Read-only) */
+.complaint-details-content label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+  font-size: 14px;
+}
+
+/* Ô Tiêu đề & Nội dung của khách */
+#viewComplaintTitle,
+#viewComplaintContent {
+  background-color: #f8f9fa;
+  /* Xám nhạt */
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Ô Phản hồi của cửa hàng (Làm nổi bật) */
+#viewComplaintResolution {
+  background-color: #f0f7f2;
+  /* Xanh lá cực nhạt */
+  border: 1px solid #c3e6cb;
+  /* Viền xanh lá nhạt */
+  border-left: 4px solid #2d5016;
+  /* Điểm nhấn bên trái */
+  border-radius: 8px;
+  padding: 15px;
+  color: #2d5016;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 80px;
+}
+
+/* 5. Badge Trạng thái trong popup */
+#viewComplaintStatus {
+  font-size: 14px;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* Màu sắc trạng thái */
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.status-processing {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.status-resolved {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* 6. Nút Đóng */
+#closeViewComplaintPopup {
+  background-color: #555;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+#closeViewComplaintPopup:hover {
+  background-color: #333;
+  transform: translateY(-2px);
+}
+
+
+
+.account-menu button {
+  background: #f1f1f1;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.account-menu button:hover {
+  background: #e1e1e1;
+}
+/* Bao menu để nằm giữa */
+.account-menu {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Menu ngang */
+.sidebar-menu {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+/* Mỗi nút menu */
+.sidebar-menu li {
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  background: #e9efeb;
+  color: #000000;
+  display: flex;                /* để canh giữa nội dung */
+  justify-content: center;      
+  align-items: center;
+}

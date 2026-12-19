@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết sản phẩm - La Cuisine Ngọt</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  
+  <!-- Preload fonts để tránh FOUT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600&family=Crimson+Text:wght@400;600;700&family=Inspiration&display=block" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="product.css">
+  
+  <!-- Auth check script -->
+  <script src="../../assets/js/auth-check.js"></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../home/home.html">La Cuisine Ngọt</a>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../home/home.html#products">SẢN PHẨM</a></li>
+                <li><a href="../home/home.html#khuyenmai">KHUYẾN MÃI</a></li>
+                <li><a href="../home/home.html#contact">LIÊN HỆ</a></li>
+
+                <li>
+                    <a href="#" class="nav-search">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    
+                    <a href="../cart/cart.html" class="nav-cart" style="padding: 0 10px;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                </li>
+
+                <li class="nav-user">
+                    <a href="../login/login.html" class="nav-login-1">ĐĂNG NHẬP</a>
+                    <span class="nav-separator">|</span> <a href="../register/register.html" class="nav-login-2">ĐĂNG
+                        KÍ</a>
+
+                    <div class="user-menu hidden">
+                        <ul>
+                            <li><button id="tt">Thông tin tài khoản</button></li>
+                            <li><button id="logoutBtnNav">Đăng xuất</button></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="search-bar hidden">
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa tìm kiếm...">
+        <button class="search-submit-btn" type="button" id="searchSubmitBtn">
+            <i class="fas fa-check"></i>
+        </button>
+
+        <div class="filter-wrapper" style="position: relative; display: inline-block;">
+            <button class="filter-btn">Lọc</button>
+
+            <div class="filter-popup">
+                <div class="filter-content">
+                    <label for="categorySelect">Danh mục</label>
+                    <select id="categorySelect">
+                        <option value="">Tất cả danh mục</option>
+                    </select>
+
+                    <label for="priceSelect">Giá</label>
+                    <select id="priceSelect">
+                        <option value="">Tất cả giá</option>
+                        <option value="duoi500">Dưới 500.000</option>
+                        <option value="500-700">500.000 - 700.000</option>
+                        <option value="tren700">Trên 700.000</option>
+                    </select>
+
+                    <button id="filterButton">Lọc</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vùng hiển thị sản phẩm sau khi lọc -->
+    <div id="filteredProducts" class="products-grid"></div>
+
+
+  <!-- MAIN -->
+  <main class="product-page">
+    <div class="product-wrapper">
+
+      <!-- KHỐI TRÊN: HÌNH + THÔNG TIN BÁNH -->
+      <div class="product-container">
+        <!-- HÌNH ẢNH -->
+        <div class="product-image">
+          <img id="product-img" src="" alt="Hình sản phẩm" />
+        </div>
+
+        <!-- THÔNG TIN SẢN PHẨM -->
+        <div class="product-info">
+          <h2 id="product-name" class="product-name"></h2>
+          <p id="product-price" class="price"></p>
+          <p id="product-short1" class="short-desc"></p>
+          <p id="product-short2" class="short-desc"></p>
+
+          <!-- NÚT HÀNH ĐỘNG -->
+          <div class="action-section">
+            <div class="action-row">
+              <div class="quantity-control">
+                <button id="decrease">-</button>
+                <input type="text" id="quantity" value="1" />
+                <button id="increase">+</button>
+              </div>
+              <button class="add-cart">Thêm vào giỏ hàng</button>
+            </div>
+            <button class="buy-now">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI DƯỚI: THÔNG TIN CHI TIẾT -->
+      <section class="product-details">
+        <h3>THÔNG TIN SẢN PHẨM</h3>
+
+        <div class="detail-block">
+          <h4>MÔ TẢ</h4>
+          <p id="desc1"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>CẤU TRÚC BÁNH</h4>
+          <div id="structure"></div>
+        </div>
+
+        <div class="detail-block">
+          <h4>HƯỚNG DẪN SỬ DỤNG</h4>
+          <p id="usage"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>PHỤ KIỆN TẶNG KÈM</h4>
+          <p id="bonus"></p>
+        </div>
+      </section>
+
+    </div> <!-- đóng product-wrapper -->
+  </main>
+  <!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+      <div class="footer-left">
+          <h2 class="footer-logo">La Cuisine Ngọt</h2>
+          <div class="social-links">
+              <a href="https://www.facebook.com/LaCuisineNgot" target="_blank">
+                  <i class="fab fa-facebook"></i>
+              </a>
+              <a href="https://www.instagram.com/LaCuisineNgot" target="_blank">
+                  <i class="fab fa-instagram"></i>
+              </a>
+          </div>
+      </div>
+      <div class="footer-below">
+          © Nhóm 1 - Ca 4 - CNPM
+      </div>
+      <div class="footer-right">
+          <p><b>Ngọt GO TO (TP.HCM)</b><br />123 An Dương Vương, p.Chợ Quán, TP.HCM</p>
+          </br>
+          <p><b>Liên hệ với Ngọt </b><br />lacuisinengot@gmail.com <br/>
+              1010.0111.2025</p>
+      </div>
+      
+  </div>
+</footer>
+
+  <script src="product.js"></script>
+      <!-- Overlay hiển thị kết quả lọc / tìm kiếm -->
+    <div id="overlay" class="hidden">
+        <div class="popup-container">
+            <button class="close-popup">&times;</button>
+            <div id="popupProducts" class="products-grid"></div>
+        </div>
+    </div>
+
+</body>
+
+</html>
